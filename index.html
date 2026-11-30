@@ -402,6 +402,43 @@ body.m .modal{max-height:82vh}
 .mortbtn{width:100%;justify-content:center;background:#f59e0b;color:#2b1700;border:2px solid #b45309;font-weight:800;font-size:14px;padding:9px 14px;box-shadow:0 3px 0 #b45309}
 .mortbtn:hover{background:#fbbf24}
 .mortbtn.arming{background:#c2410c;color:#fff;border-color:#7c2d12;box-shadow:0 3px 0 #7c2d12}
+.logsel{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.logsel select{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:210px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px;align-content:start}
+.pcard{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:1px 6px;align-items:center;text-align:left;padding:6px 8px 6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--tile);color:var(--ink);position:relative;overflow:hidden;min-height:44px;font:inherit;cursor:pointer}
+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--gc)}
+.pcard .pn{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .ps{grid-column:1;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .pv{grid-row:1 / span 2;grid-column:2;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.pcard.m{opacity:.6}
+.pcard.on{outline:2px solid var(--cobalt)}
+.pcard:hover{border-color:var(--gc)}
+.pm{text-align:right}
+.pmain{display:flex;gap:10px;justify-content:flex-end;white-space:nowrap}
+.pmv{font-size:13.5px;color:var(--muted)}
+.pmv b{font-family:var(--f-mono);font-size:14px;color:var(--ink)}
+.pmv b.neg{color:var(--danger)}
+.players.compact.many .pmv b{font-size:13px}
+.chatform{display:flex;gap:6px;align-items:center}
+.chatto{font:inherit;font-size:12.5px;max-width:110px;padding:6px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chatto.priv{border-color:#7c3aed;background:color-mix(in srgb,#7c3aed 14%,var(--surface));font-weight:700}
+.msg.pm{background:color-mix(in srgb,#7c3aed 10%,transparent);border-radius:8px;padding:4px 6px}
+.pvt{font-size:10.5px;font-weight:800;color:#7c3aed;letter-spacing:.02em}
+.pmbig{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:80;width:min(86%,380px);background:var(--surface);color:var(--ink);border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;box-shadow:0 18px 50px rgba(20,10,60,.35);display:flex;flex-direction:column;gap:8px;animation:pmin .35s cubic-bezier(.2,1.4,.4,1)}
+.pmbig.out{opacity:0;transform:translateX(-50%) translateY(-10px);transition:.3s}
+.pmh{display:flex;align-items:center;gap:8px;font-size:13px;color:#7c3aed;font-weight:700}
+.pmh b{color:var(--ink)}
+.pmt{font-size:15px;line-height:1.4;word-break:break-word}
+@keyframes pmin{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.thd{display:flex;align-items:center;gap:14px}
+.tav{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--pc)}
+.tav.ball{display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 55%,#fff),var(--pc) 65%);color:#fff;font-weight:800;font-size:26px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pk{display:flex;align-items:center;gap:6px}
+.pk .pkn{flex:1;min-width:0}
+.pk .pkv{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.tsum{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;padding:8px 10px;border-radius:10px;background:var(--tile);font-size:13.5px}
+.tsum b{font-family:var(--f-mono)}
 .quitbox{display:flex;flex-direction:column;gap:4px;margin-top:6px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.15)}
 .quitbox .note{font-size:11px;margin:0}
 .cjail{display:flex;flex-direction:column;align-items:center;gap:8px;background:color-mix(in srgb,var(--surface) 92%,transparent);border:2px solid var(--line);border-radius:14px;padding:10px 12px;max-width:94%}
@@ -486,12 +523,12 @@ body.m .modal{max-height:82vh}
   .gv .col{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
   .gv .col>.panel{flex:0 1 auto;min-height:0;padding:14px;gap:10px;overflow:auto}
   .gv .panel h2{font-size:17px}
-  .gv #actions{flex:0 4 auto;max-height:36%;min-height:110px;overflow:auto}
+  .gv #actions{flex:0 4 auto;max-height:30%;min-height:110px;overflow:auto}
   .gv .col>.grow{flex:1 1 0;min-height:130px;overflow:hidden}
   .gv .col>.panel.collapsed{flex:none;min-height:0}
   .gv .pplayers{flex:0 1 auto;max-height:62%;min-height:150px;display:flex;flex-direction:column}
   .gv .col>.panel.actions{flex:0 4 auto;min-height:110px}
-  .gv .col>.pprops.grow{flex:1 1 0;min-height:76px}
+  .gv .col>.pprops.grow{flex:1 0 180px;min-height:180px}
   .gv .pplayers .mycode{padding:4px 8px;font-size:11.5px}
   .gv .pchat{min-height:210px}
   .gv .col>.pprops.grow{min-height:120px;display:flex;flex-direction:column;overflow:auto}
@@ -566,7 +603,7 @@ const HOUSE=`<svg class="h" viewBox="0 0 10 10"><path d="M1 5.2L5 1.5l4 3.7V9.3H
 const HOTEL=`<svg class="hotel" viewBox="0 0 18 11"><rect x="1" y="2.5" width="16" height="8" rx=".8" fill="#D2382E" stroke="var(--pawn-edge)" stroke-width=".8"/><path d="M1 3.5L3 .8h12l2 2.7" fill="#9E241C" stroke="var(--pawn-edge)" stroke-width=".6"/><path d="M3.5 5h2M8 5h2M12.5 5h2M3.5 7.5h2M12.5 7.5h2" stroke="#FFE8A3" stroke-width="1.2"/><rect x="8" y="7" width="2" height="3.5" fill="#FFE8A3"/></svg>`;
 const PHOTO_RE=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
 const okPhoto=u=>typeof u==='string'&&u.length<24000&&PHOTO_RE.test(u);
-const APP_VER='2026-11-14.1';
+const APP_VER='2026-11-30.1';
 let newVer=false;
 async function checkVersion(){
   if(newVer||location.protocol==='file:') return;
@@ -867,36 +904,36 @@ function rankPlayers(st){
   return st.players.map((p,i)=>i).sort((a,b)=>{ const pa=st.players[a], pb=st.players[b];
     if(!!pa.out!==!!pb.out) return pa.out?1:-1; return worth(st,b)-worth(st,a) });
 }
-const HALL='rooms/HALLOFFAME';
+const cleanName=n=>String(n||'').normalize('NFC').replace(/[^\p{L}\p{N} .'_-]/gu,'').replace(/\s+/g,' ').trim().slice(0,18);
 const nameKey=n=>String(n||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').slice(0,18);
 async function recordGame(st){
   if(!db||!st||st.status!=='ended'||st.cfg?.solo) return;
   const humans=st.players.filter(p=>!p.bot); if(humans.length<2) return;
-  const ref=db.doc(HALL), rr=(st.stats||{}).rr||{};
-  try{
-    await db.runTransaction(async tx=>{
-      const snap=await tx.get(ref); const h=snap.exists?snap.data():{players:{},codes:[]};
-      h.players=h.players||{}; h.codes=h.codes||[];
-      if(h.codes.includes(st.code+':'+(st.startedAt||0))) return;
-      h.codes=[...h.codes,st.code+':'+(st.startedAt||0)].slice(-300);
-      const winnerId=st.players[st.winner]?.id;
-      st.players.forEach((p,i)=>{ if(p.bot) return; const k=nameKey(p.name); if(!k) return;
-        const e=h.players[k]||{name:p.name,games:0,wins:0,bankrupt:0,best:0,rent:0};
-        e.name=p.name; e.games++; if(p.id===winnerId) e.wins++; if(p.out) e.bankrupt++;
-        e.best=Math.max(e.best||0,(st.finalWorth||[])[i]||0); e.rent=(e.rent||0)+(rr[String(i)]||0); e.last=Date.now();
-        h.players[k]=e });
-      tx.set(ref,h);
-    });
-  }catch(e){}
+  const rr=(st.stats||{}).rr||{}, winnerId=st.players[st.winner]?.id;
+  const rec={code:st.code,startedAt:st.startedAt||0,endedAt:Date.now(),
+    players:st.players.map((p,i)=>({name:cleanName(p.name),bot:!!p.bot,win:p.id===winnerId,out:!!p.out,worth:(st.finalWorth||[])[i]||0,rent:rr[String(i)]||0}))};
+  try{ await db.collection('hall').doc(`${st.code}_${st.startedAt||0}`).set(rec) }catch(e){ console.warn('hall',e&&e.code) }
 }
+// a classificação é calculada a partir dos jogos registados (um documento por jogo, que ninguém pode editar depois)
 let hall=null, unsubHall=null;
-function listenHall(){ if(!db||unsubHall) return; unsubHall=db.doc(HALL).onSnapshot(s=>{ hall=s.exists?s.data():null; if(!code) renderHome() },()=>{}) }
+function listenHall(){ if(!db||unsubHall) return;
+  unsubHall=db.collection('hall').orderBy('endedAt','desc').limit(500).onSnapshot(q=>{
+    const P={};
+    q.docs.forEach(d=>{ const g=d.data(); if(!g||!Array.isArray(g.players)) return;
+      const humans=g.players.filter(p=>!p.bot); if(humans.length<2||humans.length>8) return;
+      if((g.endedAt||0)-(g.startedAt||0)<5*60000) return; // jogos de menos de 5 minutos não contam
+      g.players.forEach(p=>{ if(p.bot) return; const nm=cleanName(p.name), k=nameKey(nm); if(!k) return;
+        const e=P[k]||(P[k]={name:nm,games:0,wins:0,bankrupt:0,best:0,rent:0});
+        e.games++; if(p.win) e.wins++; if(p.out) e.bankrupt++; e.best=Math.max(e.best,Math.min(+p.worth||0,99999)) }) });
+    hall={players:P}; if(!code) renderHome();
+  },()=>{});
+}
 function hallHTML(){
   const list=Object.values(hall?.players||{}).sort((a,b)=>b.wins-a.wins||(b.wins/b.games)-(a.wins/a.games)||b.best-a.best).slice(0,10);
   return `<div class="panel hall"><h2>🏆 Hall da Fama</h2>
     ${list.length?`<div class="hallt"><div class="hh"><span></span><span>Jogador</span><span>Vitórias</span><span>Jogos</span><span>Falências</span><span>Melhor património</span></div>
       ${list.map((e,i)=>`<div class="hr"><span>${i+1}.</span><b>${esc(e.name)}</b><span class="money">${e.wins}</span><span>${e.games}</span><span>${e.bankrupt}</span><span class="money">${fmt(e.best||0)}</span></div>`).join('')}</div>
-      <p class="note" style="margin:0">Contam os jogos multijogador terminados com pelo menos 2 pessoas. Os jogadores são identificados pelo nome, por isso usa sempre o mesmo.</p>`
+      <p class="note" style="margin:0">Contam os jogos multijogador terminados, com pelo menos 2 pessoas e 5 minutos de jogo. Os jogadores são identificados pelo nome, por isso usa sempre o mesmo.</p>`
     :'<p class="note" style="margin:0">Ainda não há jogos terminados. Quando acabar o primeiro jogo multijogador, a classificação aparece aqui.</p>'}</div>`;
 }
 function endGame(st,why){
@@ -1146,7 +1183,8 @@ function botStep(st){
     return withActor(st,t.to,()=>{
       if(validTrade(st,t)!==null) return A.reject(st,{id:t.id});
       const e=botTradeEval(st,t); if(e.ok) return A.accept(st,{id:t.id});
-      const ct=botCounter(st,t,e); if(ct&&A.counter(st,ct)===undefined) return true;
+      // atenção: devolver true significa "nada mudou" e a contraproposta não era gravada (o jogo ficava preso)
+      const ct=botCounter(st,t,e); if(ct&&A.counter(st,ct)===undefined) return;
       return A.reject(st,{id:t.id});
     });
   }
@@ -1180,7 +1218,7 @@ const A = {
     if(st.status!=='lobby') return 'O jogo desta sala já começou.';
     if(st.players.length>=MAXP) return `A sala está cheia (máx. ${MAXP}).`;
     const used=st.players.map(p=>p.color);
-    st.players.push({id:me.id,name:name.slice(0,18),color:COLORS.find(c=>!used.includes(c)),rc:rcode(),...(okPhoto(myPhoto())?{photo:myPhoto()}:{})});
+    st.players.push({id:me.id,name:cleanName(name)||'Jogador',color:COLORS.find(c=>!used.includes(c)),rc:rcode(),...(okPhoto(myPhoto())?{photo:myPhoto()}:{})});
     st.pids=[...new Set([...(st.pids||[]),me.id])];
     log(st,`${name} entrou na sala.`);
   },
@@ -1380,10 +1418,11 @@ const A = {
     autoEnd(st,t);
   },
   forget(st){ st.pids=(st.pids||[]).filter(x=>x!==me.id) },
-  chat(st,{text,name}){
+  chat(st,{text,name,to}){
     text=String(text||'').trim().slice(0,300); if(!text) return false;
-    const pi=myIdx(st), p=st.players[pi];
-    st.chat=[...(st.chat||[]),{u:me.id,n:(p?p.name:(name||'Espectador')).slice(0,18),c:p?p.color:'#8892B0',t:text,at:Date.now()}].slice(-80);
+    const pi=myIdx(st), p=st.players[pi], tp=to?st.players.find(q=>q.id===to&&!q.bot):null;
+    if(to&&!tp) return 'Esse jogador já não está no jogo.';
+    st.chat=[...(st.chat||[]),{u:me.id,n:(p?p.name:(name||'Espectador')).slice(0,18),c:p?p.color:'#8892B0',t:text,at:Date.now(),...(tp?{to:tp.id,tn:tp.name}:{})}].slice(-80);
   },
   donate(st,{to,amt}){
     const pi=myIdx(st); if(pi<0||st.status!=='playing'||st.players[pi].out) return false;
@@ -1537,8 +1576,9 @@ function applyState(ns){
     showLanding=null; holdUntil=0; render(); setTimeout(followActive,60); return;
   }
   (ns.ev||[]).forEach(e=>{ if(e.n>lastEv) noteQ.push(e) }); lastEv=Math.max(lastEv,ns.evN||0);
-  const newMsgs=(ns.chat||[]).filter(m=>m.at>lastChat&&m.u!==me.id); lastChat=Math.max(lastChat,...(ns.chat||[]).map(m=>m.at),0);
-  if(newMsgs.length&&!chatVisible()){ newMsgs.slice(-3).forEach(m=>chatNote(m)); if(isMob()&&mTab!=='chat') mUnread+=newMsgs.length }
+  const newMsgs=(ns.chat||[]).filter(m=>m.at>lastChat&&m.u!==me.id&&(!m.to||m.to===me.id)); const firstLoad=!lastChat; lastChat=Math.max(lastChat,...(ns.chat||[]).map(m=>m.at),0);
+  if(!firstLoad) newMsgs.filter(m=>m.to===me.id).slice(-2).forEach(m=>pmBig(m));
+  if(newMsgs.some(m=>!m.to)&&!chatVisible()){ newMsgs.slice(-3).forEach(m=>chatNote(m)); if(isMob()&&mTab!=='chat') mUnread+=newMsgs.length }
   const rolled=(ns.rollId||0)!==lastRoll; lastRoll=ns.rollId||0;
   const turnChanged=prev&&prev.turn!==ns.turn;
   if(turnChanged&&myTurn(ns)>=0) setTimeout(()=>sfx('turn'),rolled?3500:200);
@@ -1800,6 +1840,17 @@ function followActive(){
   const cell=document.querySelector(`.cell[data-i="${disp[p.id]??p.pos}"]`); if(!cell) return;
   wrap.scrollTo({left:Math.max(0,cell.offsetLeft-wrap.clientWidth/2+cell.offsetWidth/2),behavior:'smooth'});
 }
+function pmBig(m){
+  sfx('offer');
+  const host=document.body, bw=$('#boardwrap')?.getBoundingClientRect(), el=document.createElement('div'); el.className='pmbig';
+  if(bw&&bw.width&&bw.bottom>0&&bw.top<innerHeight){ el.style.left=(bw.left+bw.width/2)+'px'; el.style.top=Math.max(12,bw.top+bw.height*.22)+'px' } el.setAttribute('role','alert');
+  el.innerHTML=`<div class="pmh"><span class="mdot" style="background:${m.c}"></span>🔒 Mensagem privada de <b></b></div><div class="pmt"></div><div class="row"><button class="btn primary small" data-pmr>Responder</button><button class="btn small" data-pmx>Fechar</button></div>`;
+  el.querySelector('b').textContent=m.n; el.querySelector('.pmt').textContent=m.t.length>200?m.t.slice(0,200)+'…':m.t;
+  const close=()=>{ el.classList.add('out'); setTimeout(()=>el.remove(),300) };
+  el.querySelector('[data-pmx]').onclick=close;
+  el.querySelector('[data-pmr]').onclick=()=>{ chatTo=m.u; close(); if(isMob()){ mTab='chat'; render() } else render(); setTimeout(()=>{ const ci=$('#chatin'); ci&&ci.focus() },50) };
+  host.appendChild(el); setTimeout(close,9000);
+}
 function chatNote(m){
   const el=document.createElement('div'); el.className='nt chatnt';
   el.innerHTML=`<span class="mdot" style="background:${m.c}"></span><span></span>`;
@@ -1975,7 +2026,7 @@ async function closeRoom(c){
     toast('Não foi possível apagar a sala para todos, mas foi removida da tua lista.'); if(code===c) location.hash=''; else renderHome();
   }
 }
-function saveNick(){ const n=$('#nick')?.value.trim(); if(n) ls.set('mv-nick',n) }
+function saveNick(){ const n=cleanName($('#nick')?.value); if(n) ls.set('mv-nick',n) }
 async function createRoom(solo){
   const pub=!solo&&($('#roomvis')?.value||'pub')==='pub'; ls.set('mv-vis',pub?'pub':'priv');
   const name=$('#nick').value.trim(); if(!name) return toast('Escreve o teu nome primeiro.');
@@ -1983,7 +2034,7 @@ async function createRoom(solo){
   if(!db) return;
   const L='ABCDEFGHJKLMNPQRSTUVWXYZ'; let c=''; for(let i=0;i<5;i++) c+=L[Math.floor(Math.random()*L.length)];
   const st={code:c,host:me.id,status:'lobby',createdAt:Date.now(),updatedAt:Date.now(),rev:1,
-    players:[{id:me.id,name:name.slice(0,18),color:COLORS[0],rc:rcode(),...(okPhoto(myPhoto())?{photo:myPhoto()}:{})}],pids:[me.id],props:{},log:[`${name} criou a sala.`],
+    players:[{id:me.id,name:cleanName(name)||'Jogador',color:COLORS[0],rc:rcode(),...(okPhoto(myPhoto())?{photo:myPhoto()}:{})}],pids:[me.id],props:{},log:[`${cleanName(name)||"Jogador"} criou a sala.`],
     pub, cfg:Object.assign({},DEFCFG,{public:pub},solo?{solo:true,fillTo:4}:{})};
   try{ await db.doc('rooms/'+c).set(st); location.hash=c }
   catch(e){ toast(e&&e.code==='permission-denied'?'Sem permissão para criar salas. Confirma as regras do Firestore.':'Não consegui criar a sala.') }
@@ -2016,7 +2067,7 @@ async function joinRoom(name){
       else if((st.players||[]).length>=MAXP) joinErr=`A sala está cheia (máx. ${MAXP}).`;
       else if(!(st.players||[]).some(p=>p.id===me.id)){
         const used=(st.players||[]).map(p=>p.color);
-        const pl={id:me.id,name:name.slice(0,18),color:COLORS.find(c=>!used.includes(c)),rc:rcode(),...(okPhoto(myPhoto())?{photo:myPhoto()}:{})};
+        const pl={id:me.id,name:cleanName(name)||'Jogador',color:COLORS.find(c=>!used.includes(c)),rc:rcode(),...(okPhoto(myPhoto())?{photo:myPhoto()}:{})};
         const FV=firebase.firestore.FieldValue;
         await db.doc('rooms/'+room).update({players:FV.arrayUnion(pl),pids:FV.arrayUnion(me.id),log:[`${name} entrou na sala.`,...(st.log||[])].slice(0,60),updatedAt:Date.now()});
       }
@@ -2033,7 +2084,16 @@ function autoJoin(){
   autoJoined=code; joinRoom(nick);
 }
 
+// guarda a posição de scroll dos painéis para que uma atualização (ex.: outro jogador lança os dados) não te atire para o topo
+const KEEP_SCROLL=['#actions','#logbox','#players','#myprops','#mycards','#detail','.mpane.on','#mpanes'];
 function render(){
+  const pos=KEEP_SCROLL.map(q=>{ const e=document.querySelector(q); return e?[q,e.scrollTop]:null }).filter(Boolean), wy=window.scrollY, ae=document.activeElement, aid=ae&&ae.id;
+  render0();
+  pos.forEach(([q,t])=>{ const e=document.querySelector(q); if(e&&t) e.scrollTop=t });
+  if(wy&&Math.abs(window.scrollY-wy)>2) window.scrollTo(0,wy);
+  if(aid&&aid!=='chatin'&&document.getElementById(aid)&&document.activeElement!==document.getElementById(aid)){ try{ document.getElementById(aid).focus({preventScroll:true}) }catch(e){} }
+}
+function render0(){
   if(!state||!code) return;
   const st=state, meIdx=myIdx(st);
   if(st.status==='lobby') return renderLobby(meIdx);
@@ -2060,15 +2120,14 @@ function render(){
       <div class="col">
         <div class="panel detail" id="detail" ${sel===null?'hidden':''}></div>
         ${meIdx>=0?panelC('cards','As tuas cartas especiais','pcards','<div id="mycards" class="players scroll"></div>'):''}
-        ${panelC('log','Registo','plog grow',`<div class="log scroll" id="logbox"></div>`,`<div class="tabs" role="tablist">
-          <button data-tab="all" class="${logTab==='all'?'on':''}">Todos</button>${meIdx>=0?`<button data-tab="me" class="${logTab==='me'?'on':''}">O meu</button>`:''}<button data-tab="cards" class="${logTab==='cards'?'on':''}">Cartas</button><button data-tab="trades" class="${logTab==='trades'?'on':''}">Propostas</button></div>`)}
-        ${panelC('chat','Chat','pchat grow',`<div class="chatlist scroll" id="chatlist"></div>${CHATFORM}`)}
+        ${panelC('log','Registo','plog grow',`<div class="log scroll" id="logbox"></div>`,`${logFilter(st,meIdx)}`)}
+        ${panelC('chat','Chat','pchat grow',`<div class="chatlist scroll" id="chatlist"></div>${chatForm()}`)}
       </div>
     </div>
   </div>`;
   const w=$('#boardwrap'); if(w) w.scrollLeft=keep;
   placeTokens(); renderActions(meIdx); renderPlayers(meIdx); renderDetail(meIdx); renderMyProps(meIdx); renderMyCards(meIdx); renderLog(meIdx); renderChat(chatVal,chatFocus,chatSel,chatAtBottom,chatScroll); bindCollapse();
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ logTab=b.dataset.tab; ls.set('mv-logtab',logTab); render() });
+  $('#logfilter')&&($('#logfilter').onchange=e=>{ logTab=e.target.value; ls.set('mv-logtab',logTab); render() });
   bindGame();
 }
 function bindGame(){
@@ -2134,15 +2193,14 @@ function renderMobile(st,meIdx,snap){
     <div class="panel pplayers"><div class="phead"><h2>Jogadores</h2></div><div class="players compact" id="players"></div>${myCode(st)}<p class="note" style="margin:0;font-size:12px">Toca num jogador para negociar ou doar.</p></div>
   </section>
   <section class="mpane ${mTab==='chat'?'on':''}" data-pane="chat">
-    <div class="panel pchat"><h2>Chat</h2><div class="chatlist" id="chatlist"></div>${CHATFORM}</div>
+    <div class="panel pchat"><h2>Chat</h2><div class="chatlist" id="chatlist"></div>${chatForm()}</div>
   </section>
   <section class="mpane ${mTab==='me'?'on':''}" data-pane="me">
     ${me_?`<div class="panel pcards"><h2>As tuas cartas especiais</h2><div id="mycards" class="players"></div></div>
     <div class="panel pprops"><h2>As tuas propriedades</h2><div class="chips" id="myprops"></div></div>`:'<div class="panel"><p class="note" style="margin:0">Estás a assistir a este jogo.</p></div>'}
   </section>
   <section class="mpane ${mTab==='log'?'on':''}" data-pane="log">
-    <div class="panel plog"><div class="phead"><h2>Registo</h2><div class="tabs" role="tablist">
-      <button data-tab="all" class="${logTab==='all'?'on':''}">Todos</button>${meIdx>=0?`<button data-tab="me" class="${logTab==='me'?'on':''}">O meu</button>`:''}<button data-tab="cards" class="${logTab==='cards'?'on':''}">Cartas</button><button data-tab="trades" class="${logTab==='trades'?'on':''}">Propostas</button></div></div>
+    <div class="panel plog"><div class="phead"><h2>Registo</h2>${logFilter(st,meIdx)}</div>
       <div class="log" id="logbox"></div></div>
   </section>
   <div class="msheet">${sheet}</div>
@@ -2153,7 +2211,7 @@ function renderMobile(st,meIdx,snap){
   const w=$('#boardwrap'); if(w) w.scrollLeft=snap.keep;
   placeTokens(); renderActions(meIdx); renderPlayers(meIdx); renderDetail(meIdx); renderMyProps(meIdx); renderMyCards(meIdx); renderLog(meIdx);
   renderChat(snap.chatVal,snap.chatFocus&&mTab==='chat',snap.chatSel,snap.chatAtBottom,snap.chatScroll);
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ logTab=b.dataset.tab; ls.set('mv-logtab',logTab); render() });
+  $('#logfilter')&&($('#logfilter').onchange=e=>{ logTab=e.target.value; ls.set('mv-logtab',logTab); render() });
   app.querySelectorAll('[data-mtab]').forEach(b=>b.onclick=()=>setTab(b.dataset.mtab));
   $('#mmenu').onclick=()=>{ const m=$('#mmenubox'); m.hidden=!m.hidden };
   $('#fitbtn')&&($('#fitbtn').onclick=()=>{ boardFit=!boardFit; ls.set('mv-zoom',boardFit?'0':'1'); render(); if(!boardFit) setTimeout(followActive,80) });
@@ -2232,7 +2290,7 @@ function renderLobby(meIdx){
         <li>Toca num jogador para negociar propriedades, dinheiro e cartas, ou para lhe doar dinheiro.</li>
         <li>Ganha o último que não falir${c.timeLimit?`, ou quem tiver mais património ao fim de ${lab('timeLimit')}`:''}.</li></ul></details>
     </div>
-    ${c.solo?'':`<div class="panel pchat" style="grid-column:1/-1"><h2>Chat</h2><div class="chatlist" id="chatlist" style="max-height:220px"></div>${CHATFORM}</div>`}
+    ${c.solo?'':`<div class="panel pchat" style="grid-column:1/-1"><h2>Chat</h2><div class="chatlist" id="chatlist" style="max-height:220px"></div>${chatForm()}</div>`}
   </div>`;
   $('#copycode')&&($('#copycode').onclick=()=>copy(code));
   $('#copylink')&&($('#copylink').onclick=shareRoom);
@@ -2437,11 +2495,16 @@ function renderPlayers(meIdx){
   el.innerHTML=st.players.map((p,i)=>`<button class="pl ${i===st.turn&&st.status==='playing'?'cur':''} ${p.out?'out':''} ${i===meIdx?'me':''}" data-pl="${i}" style="--pc:${p.color}">
     <span class="pball" style="--pc:${p.color}" aria-hidden="true"></span>
     <div class="who">${i===meIdx?'<span class="metag">TU</span> ':''}${esc(p.name)}<small class="sub">${p.out?'falido':`${p.inJail?'na Prisão · ':''}${esc(SQ[p.pos]?.s||'')}${cardCount(p)?` · ${cardCount(p)} carta${cardCount(p)>1?'s':''}`:''}${cfg(st).firstLap&&(p.laps||0)<1?' · 1.ª volta':''}${p.bot?' · bot':''}`}</small></div>
-    <div class="pm"><div class="money" title="Património total">${fmt(worth(st,i))}</div><div class="brk" title="propriedades ; dinheiro">prop. <b>${fmt(worth(st,i)-p.money)}</b> · dinh. <b class="${p.money<0?'neg':''}">${fmt(p.money)}</b></div></div></button>`).join('');
+    <div class="pm"><div class="pmain"><span class="pmv" title="Dinheiro">💶 <b class="${p.money<0?'neg':''}">${fmt(p.money)}</b></span><span class="pmv" title="Valor das propriedades">🏠 <b>${fmt(worth(st,i)-p.money)}</b></span></div><div class="brk" title="Património total = dinheiro + propriedades">total ${fmt(worth(st,i))}</div></div></button>`).join('');
   el.classList.toggle('many',st.players.length>=6);
   el.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>openPlayer(meIdx,+b.dataset.pl));
 }
 let logTab=ls.get('mv-logtab')||'all';
+function logFilter(st,meIdx){
+  const o=[['all','Tudo'],...(meIdx>=0?[['me','Só o que me aconteceu']]:[]),['cards','Cartas tiradas'],['trades','Propostas'],...st.players.map((p,i)=>['p:'+i,'Jogadas de '+p.name])];
+  if(!o.some(x=>x[0]===logTab)) logTab='all';
+  return `<label class="logsel"><span class="sr">Filtrar registo</span>🔎 <select id="logfilter">${o.map(([v,t])=>`<option value="${v}" ${logTab===v?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+}
 function renderLog(meIdx){
   const el=$('#logbox'); if(!el) return; const st=state;
   if(logTab==='me'&&meIdx<0) logTab='all';
@@ -2457,6 +2520,9 @@ function renderLog(meIdx){
     el.innerHTML=a.length?a.map(e=>{ const r=RES[e.res]||[e.res,'mid'], mine=meIdx>=0&&(e.from===meIdx||e.to===meIdx);
       return `<div class="th ${mine?'mine':''}"><div class="thtop"><b>${esc(pname(st,e.from))} → ${esc(pname(st,e.to))}</b><span class="thres ${r[1]}">${r[0]}</span><span class="note">${hh(e.at)}</span></div><div class="thbody">${e.h}</div>${e.why?`<div class="note">${esc(e.why)}</div>`:''}</div>` }).join('')
       :'<span class="note">Ainda não houve propostas terminadas. Aqui aparecem as aceites, recusadas, canceladas e as que tiveram contraproposta.</span>';
+  } else if(logTab.startsWith('p:')){
+    const p=st.players[+logTab.slice(2)], a=p?(st.log||[]).filter(l=>l.includes(p.name)):[];
+    el.innerHTML=a.length?a.map(l=>`<div>${esc(l)}</div>`).join(''):'<span class="note">Ainda não há nada deste jogador.</span>';
   } else el.innerHTML=(st.log||[]).map(l=>`<div>${esc(l)}</div>`).join('');
 }
 function myPhoto(){ return ls.get('mv-photo') }
@@ -2479,6 +2545,13 @@ function photoCtl(p){
 }
 function bindPhoto(){ document.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>b.dataset.photo==='pick'?pickPhoto():removePhoto()) }
 const EMOS=['😂','👏','💸','😱','🔥','🍺'];
+let chatTo='';
+function chatForm(){
+  const st=state, others=st?st.players.filter(p=>!p.bot&&p.id!==me.id&&!p.out):[];
+  if(chatTo&&!others.some(p=>p.id===chatTo)) chatTo='';
+  const sel=others.length?`<select id="chatto" class="chatto ${chatTo?'priv':''}" aria-label="Enviar para"><option value="">👥 Todos</option>${others.map(p=>`<option value="${p.id}" ${chatTo===p.id?'selected':''}>🔒 ${esc(p.name)}</option>`).join('')}</select>`:'';
+  return CHATFORM.replace('<input id="chatin"',sel+'<input id="chatin"').replace('placeholder="Escreve uma mensagem…"',`placeholder="${chatTo?'Mensagem privada…':'Escreve uma mensagem…'}"`);
+}
 const CHATFORM=`<div class="emos">${EMOS.map(e=>`<button type="button" class="emo" data-emo="${e}" aria-label="Reagir ${e}">${e}</button>`).join('')}</div>
   <form class="chatform" id="chatform" autocomplete="off"><input id="chatin" maxlength="300" placeholder="Escreve uma mensagem…" aria-label="Mensagem"><button class="btn primary small" type="submit">Enviar</button></form>`;
 function isCol(k){ return ls.get('mv-col-'+k)==='1' }
@@ -2489,15 +2562,16 @@ function panelC(k,title,cls,body,extra=''){
 function bindCollapse(){ document.querySelectorAll('[data-ctog]').forEach(b=>b.onclick=()=>{ const k=b.dataset.ctog; ls.set('mv-col-'+k,isCol(k)?'0':'1'); render() }) }
 function chatSnap(){ const ci=$('#chatin'), cl=$('#chatlist'); return {val:ci?ci.value:'',focus:!!ci&&document.activeElement===ci,sel:ci?ci.selectionStart:0,atBottom:!cl||cl.scrollHeight-cl.scrollTop-cl.clientHeight<30,scroll:cl?cl.scrollTop:0} }
 function renderChat(val,focus,sel,atBottom,scroll){
-  const el=$('#chatlist'); if(!el) return; const st=state, msgs=st.chat||[];
+  const el=$('#chatlist'); if(!el) return; const st=state, msgs=(st.chat||[]).filter(m=>!m.to||m.to===me.id||m.u===me.id);
   const t=at=>{ const d=new Date(at); return d.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}) };
-  el.innerHTML=msgs.length?msgs.map(m=>`<div class="msg ${m.u===me.id?'mine':''}"><span class="mdot" style="background:${m.c}"></span><div><div class="mh"><b>${esc(m.n)}</b><span>${t(m.at)}</span></div><div class="mt ${/^(\p{Extended_Pictographic}|\s|\u200d|\ufe0f)+$/u.test(m.t)?'big':''}">${esc(m.t)}</div></div></div>`).join('')
+  el.innerHTML=msgs.length?msgs.map(m=>`<div class="msg ${m.u===me.id?'mine':''} ${m.to?'pm':''}"><span class="mdot" style="background:${m.c}"></span><div><div class="mh"><b>${esc(m.n)}</b>${m.to?`<span class="pvt">🔒 ${m.u===me.id?'para '+esc(m.tn||''):'privada'}</span>`:''}<span>${t(m.at)}</span></div><div class="mt ${/^(\p{Extended_Pictographic}|\s|\u200d|\ufe0f)+$/u.test(m.t)?'big':''}">${esc(m.t)}</div></div></div>`).join('')
     :'<span class="note">Ainda não há mensagens. Diz olá ao grupo.</span>';
   el.scrollTop=atBottom?el.scrollHeight:scroll;
   const ci=$('#chatin'); ci.value=val||'';
   if(focus){ ci.focus({preventScroll:true}); try{ ci.setSelectionRange(sel,sel) }catch(e){} }
-  $('#chatform').onsubmit=e=>{ e.preventDefault(); const v=ci.value.trim(); if(!v) return; ci.value=''; act('chat',{text:v,name:ls.get('mv-nick')}) };
-  document.querySelectorAll('[data-emo]').forEach(b=>b.onclick=()=>act('chat',{text:b.dataset.emo,name:ls.get('mv-nick')}));
+  $('#chatform').onsubmit=e=>{ e.preventDefault(); const v=ci.value.trim(); if(!v) return; ci.value=''; act('chat',{text:v,name:ls.get('mv-nick'),to:chatTo||null}) };
+  document.querySelectorAll('[data-emo]').forEach(b=>b.onclick=()=>act('chat',{text:b.dataset.emo,name:ls.get('mv-nick'),to:chatTo||null}));
+  const ct=$('#chatto'); if(ct) ct.onchange=()=>{ chatTo=ct.value; ct.classList.toggle('priv',!!chatTo); ci.placeholder=chatTo?'Mensagem privada…':'Escreve uma mensagem…'; ci.focus() };
 }
 function chatVisible(){ const el=$('#chatlist'); if(!el) return false; const r=el.getBoundingClientRect(); return r.bottom>0&&r.top<innerHeight&&r.height>0 }
 function renderMyCards(meIdx){
@@ -2512,7 +2586,11 @@ function renderMyCards(meIdx){
 function renderMyProps(meIdx){
   const el=$('#myprops'); if(!el) return;
   const owned=Object.keys(state.props||{}).map(Number).filter(i=>state.props[i].o===meIdx).sort((a,b)=>a-b);
-  el.innerHTML=owned.length?owned.map(i=>{const s=SQ[i],pr=state.props[i];return `<button class="chip ${pr.m?'m':''}" data-sel="${i}"><span class="sw" style="background:${s.t==='prop'?G[s.g].c:'var(--muted)'}"></span>${esc(s.s)}${pr.h?` · ${pr.h===5?'hotel':pr.h+(pr.h>1?' casas':' casa')}`:''}</button>`}).join(''):'<span class="note">Ainda não tens propriedades.</span>';
+  el.classList.add('pgrid');
+  el.innerHTML=owned.length?owned.map(i=>{const s=SQ[i],pr=state.props[i], col=s.t==='prop'?G[s.g].c:'#7b86a8', full=s.t==='prop'&&ownsGroup(state,meIdx,s.g);
+    const sub=pr.m?'<span class="neg">hipotecada</span>':pr.h===5?'🏨 hotel':pr.h?'🏠'.repeat(pr.h):full?'cor completa ✓':{prop:'terreno',rail:'transporte',util:'serviço'}[s.t]||'';
+    return `<button class="pcard ${pr.m?'m':''} ${sel===i?'on':''}" data-sel="${i}" style="--gc:${col}" title="${esc(s.n)}"><span class="pn">${esc(s.s)}</span><span class="ps">${sub}</span><span class="pv">${fmt(s.p)}</span></button>`}).join('')
+    :'<span class="note">Ainda não tens propriedades.</span>';
   el.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{ sel=+b.dataset.sel; render(); $('#detail')?.scrollIntoView({behavior:'smooth',block:'nearest'}) });
 }
 function renderDetail(meIdx){
@@ -2582,13 +2660,15 @@ function openPlayer(meIdx,i){
     closeModal(); act('donate',{to:i,amt:v});
   });
 }
+function propVal(st,i){ const pr=st.props[i]; return pr&&pr.m?SQ[i].p/2:SQ[i].p }
 function openTrade(meIdx,to,pre){
   const st=state, m=$('#modal');
   const propsOf=pi=>Object.keys(st.props).map(Number).filter(i=>st.props[i].o===pi&&tradeable(st,i)).sort((a,b)=>a-b);
-  const box=(pi,name,picked)=>propsOf(pi).map(i=>`<label class="pk"><input type="checkbox" name="${name}" value="${i}" ${picked.includes(i)?'checked':''}><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SQ[i].t==='prop'?G[SQ[i].g].c:'var(--muted)'}"></span>${esc(SQ[i].s)}${st.props[i].m?' (hipotecada)':''}</label>`).join('')||'<span class="note">Sem propriedades negociáveis.</span>';
+  const box=(pi,name,picked)=>propsOf(pi).map(i=>`<label class="pk"><input type="checkbox" name="${name}" value="${i}" ${picked.includes(i)?'checked':''}><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SQ[i].t==='prop'?G[SQ[i].g].c:'var(--muted)'}"></span><span class="pkn">${esc(SQ[i].s)}${st.props[i].m?' <span class="neg">(hipotecada)</span>':''}</span><span class="pkv">${fmt(propVal(st,i))}</span></label>`).join('')||'<span class="note">Sem propriedades negociáveis.</span>';
   const cards=(pi,name,picked)=>{ const p=st.players[pi]; const ks=SKEYS.filter(k=>inv(p)[k]); return ks.length?ks.map(k=>`<div class="cardin"><label for="${name}-${k}">${SPECIAL[k].n} (tem ${inv(p)[k]})</label><input id="${name}-${k}" type="number" min="0" max="${inv(p)[k]}" value="${(picked||{})[k]||0}"></div>`).join(''):'' };
   const o=st.players[to];
-  m.innerHTML=`<div class="modal" role="dialog" aria-label="Negociar"><h2>${pre.counter?'Contraproposta a':'Negociar com'} ${esc(o.name)}</h2>
+  const av=p=>p.photo&&okPhoto(p.photo)?`<img class="tav" src="${p.photo}" alt="" style="--pc:${p.color}">`:`<span class="tav ball" style="--pc:${p.color}">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`;
+  m.innerHTML=`<div class="modal" role="dialog" aria-label="Negociar"><div class="thd">${av(o)}<div><div class="eyebrow">${pre.counter?'Contraproposta a':'Negociar com'}</div><h2 style="margin:0">${esc(o.name)}</h2><div class="note">💶 ${fmt(o.money)} · 🏠 ${fmt(worth(st,to)-o.money)}${o.bot?' · bot':''}</div></div></div>
     <p class="note" style="margin:0">Escolhe o que dás e o que queres receber. ${esc(o.name)} pode aceitar, recusar ou responder com uma contraproposta.</p>
     <div class="tcols">
       <div><div class="eyebrow">Tu dás</div>${box(meIdx,'give',pre.give||[])}${cards(meIdx,'gc',pre.gc)}
@@ -2596,10 +2676,15 @@ function openTrade(meIdx,to,pre){
       <div><div class="eyebrow">Recebes de ${esc(o.name)}</div>${box(to,'get',pre.get||[])}${cards(to,'tc',pre.tc)}
         <label for="ttm" class="eyebrow" style="display:block;margin-top:10px">Dinheiro (tem ${fmt(o.money)})</label><input id="ttm" type="number" min="0" step="10" value="${pre.tm||0}" style="width:100%"></div>
     </div>
-    <p class="note" style="margin:0">Propriedades com construções no grupo não podem ser negociadas.</p>
+    <div class="tsum"><span>Dás: <b id="sumg">0 €</b></span><span>Recebes: <b id="sumt">0 €</b></span><span id="sumd" class="note"></span></div>
+    <p class="note" style="margin:0">Os valores são o preço do tabuleiro (metade se estiver hipotecada). Propriedades com construções no grupo não podem ser negociadas.</p>
     <div class="row"><button class="btn primary" id="tsend">${pre.counter?'Enviar contraproposta':'Enviar proposta'}</button><button class="btn" id="tclose">Cancelar</button></div></div>`;
   m.hidden=false; m.onclick=e=>{ if(e.target===m) closeModal() };
   $('#tclose').onclick=closeModal;
+  const upd=()=>{ const sum=(n,mon)=>[...m.querySelectorAll(`input[name=${n}]:checked`)].reduce((a,x)=>a+propVal(st,+x.value),0)+Math.max(0,+$(mon).value||0);
+    const g=sum('give','#tgm'), t=sum('get','#ttm'); $('#sumg').textContent=fmt(g); $('#sumt').textContent=fmt(t);
+    const d=t-g; $('#sumd').textContent=g||t?(d>0?`ganhas ${fmt(d)} em valor`:d<0?`dás mais ${fmt(-d)} em valor`:'troca equilibrada'):'' };
+  m.querySelectorAll('input').forEach(x=>x.addEventListener('input',upd)); upd();
   $('#tsend').onclick=()=>{
     const v=n=>[...m.querySelectorAll(`input[name=${n}]:checked`)].map(x=>+x.value);
     const rc=n=>{ const r={}; SKEYS.forEach(k=>{ const e=$(`#${n}-${k}`); r[k]=e?Math.max(0,Math.floor(+e.value||0)):0 }); return r };
